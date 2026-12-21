@@ -1,0 +1,35 @@
+[
+  {
+    "id": "outcome",
+    "name": "Outcome",
+    "source": "Martin (2008), pp. 79-80",
+    "ask": "When the student folds back, do they return to the original problem and use what they rebuilt?",
+    "levels": [
+      "No fold back, or none that is effective: the student cannot use it on the original problem.",
+      "At least one effective fold back, with the student returning after a prompt from the tutor or the task.",
+      "At least one effective fold back in which the student returns to the original problem on their own."
+    ]
+  },
+  {
+    "id": "form",
+    "name": "Form",
+    "source": "Martin (2008), pp. 76-77",
+    "ask": "What does the student do at the inner layer?",
+    "levels": [
+      "No fold back, or the student only starts again, without connecting to what they understood before.",
+      "The student collects: retrieves something they know and reads it anew for the problem.",
+      "The student works at the inner layer: reworks or extends an earlier idea, helped by what they already understand."
+    ]
+  },
+  {
+    "id": "source",
+    "name": "Source",
+    "source": "Martin (2008), pp. 71-73",
+    "ask": "What prompts the fold back?",
+    "levels": [
+      "No fold back, or every fold back follows a tutor prompt that points to the idea.",
+      "At least one fold back follows an open prompt, such as \"Are you sure?\" or \"What if...?\", or the task itself.",
+      "At least once, the student folds back on their own."
+    ]
+  }
+]

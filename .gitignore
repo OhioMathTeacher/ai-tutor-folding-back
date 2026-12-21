@@ -1,0 +1,4 @@
+# The scripts read private records. Nothing they write belongs in this repository.
+*.csv
+!data/summary.csv
+__pycache__/
