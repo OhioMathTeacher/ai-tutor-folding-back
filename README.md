@@ -79,7 +79,8 @@ robot-arm and battery activities from classroom materials by Zheng Yang for Engi
 ### Choosing the cases
 
 The scripts built the pool of 78 students. Claude Opus 5.5 rated each conversation and marked likely fold backs,
-and Zheng Yang or Todd Edwards read every marked episode. Claude then scored every candidate with the
+and Zheng Yang and Todd Edwards read many of the candidates' conversations closely, along with every portfolio
+judged in the semifinals and finals. Claude then scored every candidate with the
 [rubric](selection/rubric.json), which gives a score from 0 to 2 for each of Martin's (2008) three features of
 folding back. They are outcome, form, and source. The scores seeded a bracket in each group, and Zheng Yang and
 Todd Edwards judged the semifinals and the finals. The [bracket's rules](selection/bracket-rules.md) give every step and the

@@ -3,13 +3,14 @@
 The chapter's Methods (Section 3.7) gives the short version. This page gives the rules in full.
 
 We put each group of candidates into its own bracket, as in a tournament. The groups were the candidates rated high,
-the candidates rated middle, and the students who started slowly. A candidate's portfolio is their three
+the candidates rated moderate, and the students who started slowly. A candidate's portfolio is their three
 conversations, which are not published.
 
 1. **Scores.** Claude Opus 5.5 scored every candidate once with the rubric in [`rubric.json`](rubric.json). It scores each of
    Martin's (2008) three features of folding back from 0 to 2. They are outcome, form, and source, so a total ran
-   from 0 to 6. Todd Edwards wrote the rubric from Martin's framework with the assistance of Claude Opus 5.5, and fixed it before any
-   candidate was scored.
+   from 0 to 6. Todd Edwards first chose three general qualities. Before any scores were seen, he replaced them with this rubric,
+   built from Martin's framework, which Claude Opus 5.5 drafted at his request. A scoring run of the first rubric had
+   already finished. We kept it for the record and did not use it.
 2. **Seeds.** The totals set the seeds, so the highest-scoring candidates could meet only in a late round. When a group
    did not fill its bracket, the top seeds passed the first round without a match.
 3. **Early rounds.** The higher total advanced.
