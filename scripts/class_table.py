@@ -12,7 +12,10 @@ round. Rules, from Methods 3.6:
     (more student messages);
   - medians, not averages;
   - words follow the chapter's rule: each Chinese character is one word, each
-    run of other non-space characters is one word.
+    run of other non-space characters is one word;
+  - a tutor reply is over the limit by the tutor's own rule (Todd, 30 Dec 2026):
+    more than 120 Chinese characters or more than 60 other words. Counting each
+    character as a word had put 18 Chinese replies past sixty that kept the rule.
 Reads only counts and timestamps, and the keys to apply consent.
 Prints no message text and no student number.
 Run:  python3 -I class_table.py
@@ -27,6 +30,9 @@ WORD = re.compile(rf"[{CJK}]|[^\s{CJK}]+")
 
 def words(t): return len(WORD.findall(t or ""))
 def has_cjk(t): return re.search(rf"[{CJK}]", t or "") is not None
+def over_limit(t):
+    t = t or ""
+    return len(re.findall(rf"[{CJK}]", t)) > 120 or len(re.findall(rf"[^\s{CJK}]+", t)) > 60
 def ts(s): return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 def consenting():
@@ -68,6 +74,7 @@ def load(r):
                    sw=sum(words(m.get("content")) for m in u),
                    aw=sum(words(m.get("content")) for m in a),
                    reply_words=[words(m.get("content")) for m in a],
+                   reply_over=sum(over_limit(m.get("content")) for m in a),
                    minutes=(max(times) - min(times)).total_seconds() / 60 if len(times) > 1 else 0.0,
                    chinese=any(has_cjk(m.get("content")) for m in u))
         if pc not in best or rec["n_user"] > best[pc]["n_user"]:
@@ -76,14 +83,14 @@ def load(r):
 
 def main():
     print(f"consenting students with a participant code: {len(CONSENT)}")
-    print("round | students | med msgs | med student words | med agent words | med student share | med minutes | <10 msgs | med agent reply words | replies >60 words | wrote Chinese")
+    print("round | students | med msgs | med student words | med agent words | med student share | med minutes | <10 msgs | med agent reply words | replies over the limit | wrote Chinese")
     for r in (1, 2, 3):
         b = list(load(r).values())
         share = [x["sw"] / (x["sw"] + x["aw"]) for x in b if x["sw"] + x["aw"]]
         replies = [w for x in b for w in x["reply_words"]]
         print(f"{r} | {len(b)} | {st.median(x['n_user'] for x in b)} | {st.median(x['sw'] for x in b)} | "
               f"{st.median(x['aw'] for x in b)} | {100*st.median(share):.0f}% | {st.median(x['minutes'] for x in b):.0f} | "
-              f"{sum(x['n_user'] < 10 for x in b)} | {st.median(replies)} | {100*sum(w > 60 for w in replies)/len(replies):.0f}% | "
+              f"{sum(x['n_user'] < 10 for x in b)} | {st.median(replies)} | {sum(x['reply_over'] for x in b)} of {len(replies)} | "
               f"{sum(x['chinese'] for x in b)}")
 
 if __name__ == "__main__":
