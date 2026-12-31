@@ -98,8 +98,8 @@ longer one counts.
 
 ### Scripts
 
-The scripts in [`scripts/`](scripts/) produced every number in the chapter's class table and start-of-semester
-survey table, and built the pool of 78 students.
+The scripts in [`scripts/`](scripts/) produced every number in the chapter's class table and survey
+tables, and built the pool of 78 students.
 They read the de-identified conversation records, which are not published here, so they do not run on their own.
 The code shows how each number was computed.
 

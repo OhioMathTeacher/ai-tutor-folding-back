@@ -9,15 +9,17 @@ Rules:
   - one row per student: a student who submitted twice counts once, using
     the first submission (by submit time);
   - choice items are reported as counts per option, in the survey's order, all on one line per
-    question (Todd, 29 Dec 2026: one line per option wasted a page);
+    question;
   - 1-5 matrix rows are reported as the median and the count at 4 or 5;
+  - two tables: questions beside their answers, then the rated statements with their own number columns; the
+    survey's item codes (C1, E1a) are not printed, since the chapter never uses them;
   - F2 is left out: the survey as entered made it a matrix of the five
     options, not the single choice the source file asked for, so its codes
     do not answer the item as written.
 Reads no free-text column and never touches key.csv.
 Run:  python3 -I survey_table.py OUT.tex      (prints only the student count)
 """
-import csv, os, statistics as st, sys
+import csv, datetime, os, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(os.environ["STUDY_DATA"], "Survey", "deidentified", "pre-survey-deidentified.csv")  # private, not published
@@ -58,31 +60,33 @@ def main(out):
     head, body = rows[0], rows[1:]
     assert head[0] == "pcode" and head[3] == "提交答卷时间", "unexpected columns"
     first = {}
-    for r in sorted(body, key=lambda r: r[3]):
+    for r in sorted(body, key=lambda r: datetime.datetime.strptime(r[3], "%Y/%m/%d %H:%M:%S")):  # as dates, not text: as text, October sorts before September
         first.setdefault(r[0], r)
     stu = list(first.values())
     n = len(stu)
 
-    lines = [r"\begin{table}[htbp]", r"\centering",
-             rf"\caption{{The start-of-semester survey. Consenting students, one submission each ($n={n}$).}}\label{{tab:presurvey}}",
-             r"\small",
-             r"\begin{tabular}{@{}p{0.86\textwidth}r@{}}", r"\hline",
-             rf"\multicolumn{{2}}{{l}}{{\textit{{Choice items (number of students, $n={n}$)}}}}\\", r"\hline"]
+    # AMS Author Handbook: no float options, no \centering, no size change, no rule under half a point
+    # (booktabs rules, not \hline).
+    lines = [r"\begin{table}",
+             rf"\caption{{How students used AI at the start of the semester ($n={n}$).}}\label{{tab:presurvey}}",
+             r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.59\textwidth}@{}}",
+             r"\toprule", r"Question & Answers, with the number of students\\"]
     for c, label, opts in CHOICE:
         vals = [r[c].strip() for r in stu]
         codes = {str(i + 1) for i in range(len(opts))}
         bad = [v for v in vals if v not in codes]
         assert not bad, f"column {c}: unexpected codes {sorted(set(bad))}"
         counts = "; ".join(f"{tex(o)} {vals.count(str(i + 1))}" for i, o in enumerate(opts))
-        lines.append(rf"\multicolumn{{2}}{{@{{}}p{{0.97\textwidth}}@{{}}}}{{\textbf{{{tex(label)}}} {counts}}}\\")
-    lines += [r"\hline",
-              r"\multicolumn{2}{l}{\textit{Scale items, 1--5: median; number at 4 or 5}}\\", r"\hline"]
+        lines += [r"\midrule", rf"{tex(label.split('. ', 1)[1])} & {counts}\\"]
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", "", r"\begin{table}",
+              rf"\caption{{Students' ratings at the start of the semester, from 1 to 5, with the number who chose 4 or 5 ($n={n}$).}}\label{{tab:preratings}}",
+              r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.75\textwidth}rr@{}}", r"\toprule", r"Statement & Median & 4 or 5\\", r"\midrule"]
     for c, label in SCALE:
         vals = [int(r[c]) for r in stu]
         assert all(1 <= v <= 5 for v in vals), f"column {c}: value outside 1-5"
         med = st.median(vals)
-        lines.append(rf"{tex(label)} & {med:g}; {sum(v >= 4 for v in vals)}\\")
-    lines += [r"\hline", r"\end{tabular}", r"\end{table}"]
+        lines.append(rf"{tex(label.split('. ', 1)[1])} & {med:g} & {sum(v >= 4 for v in vals)}\\")
+    lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"{n} students; table written to {out}")
 
