@@ -56,7 +56,7 @@ def main(out):
         L += [r"\midrule", f"{label} & " + "; ".join(f"{o} {v.count(k)}" for k, o in zip(codes, opts)) + r"\\"]
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}", "", r"\begin{table}",
           rf"\caption{{Students who chose 4 or 5, from 1 to 5, at the start and end of the semester ($n={n}$).}}\label{{tab:exitratings}}",
-          r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.75\textwidth}rr@{}}", r"\toprule", r"Statement & Start & End\\", r"\midrule"]
+          r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.81\textwidth}rr@{}}", r"\toprule", r"Statement & Start & End\\", r"\midrule"]
     for c, label in SCALE:
         hi = lambda rows: sum(int(r[c]) >= 4 for r in rows)
         L.append(rf"{label} & {hi([first[r[0]] for r in stu])} & {hi(stu)}\\")
