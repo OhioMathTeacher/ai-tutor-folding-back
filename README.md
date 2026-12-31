@@ -23,6 +23,9 @@ Click any link to open the file in your browser.
 - [Start-of-Semester Survey (PDF)](surveys/start-of-semester-survey.pdf)
 - [End-of-Semester Survey, English and Chinese (PDF)](surveys/end-of-semester-survey.pdf)
 
+**The teaching assistant interview** (questions only)
+- [Teaching Assistant Interview, English and Chinese (PDF)](interview/teaching-assistant-interview.pdf)
+
 **How we chose three students for close reading**
 - [The bracket's rules](selection/bracket-rules.md)
 - [The scoring rubric](selection/rubric.json)
