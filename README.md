@@ -27,6 +27,7 @@ Click any link to open the file in your browser.
 - [Teaching Assistant Interview, English and Chinese (PDF)](interview/teaching-assistant-interview.pdf)
 
 **How we chose three students for close reading**
+- [How Claude rated the conversations](selection/engagement-ratings.md)
 - [The bracket's rules](selection/bracket-rules.md)
 - [The scoring rubric](selection/rubric.json)
 
